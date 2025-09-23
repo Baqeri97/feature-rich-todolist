@@ -1,0 +1,316 @@
+@font-face {
+    font-family: toDoFont;
+    src: url(./Roboto/static/Roboto-Light.ttf);
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    text-transform: capitalize;
+    font-family: toDoFont;
+    color: rgb(247, 247, 247);
+}
+.container{
+    width: 100%;
+    height: 120vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: #19183b;
+}
+.container::before{
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 0; 
+   width: 100%;
+   height: 120vh;
+   background: rgba(0 , 0 , 0 , 0.3);
+   z-index: 0;
+}
+
+.section{
+    width: 80%;
+    padding: 16px 8px;
+    position: absolute;
+    top: 30px;
+    display: flex;
+    align-items: center;
+    background: rgb(112, 137, 147 , 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 99;
+    border-radius: 6px;
+}
+.inputs{
+    width: 95%;
+    margin-left: 12px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.taskinput{
+    all: unset;
+    width: 50%;
+    padding: 10px 8px;
+    border-bottom: 1px solid rgb(197, 197, 197 , 0.5); 
+}
+.taskinput::placeholder{
+    font-family: toDoFont;
+    font-weight: 500;
+    color: rgb(247, 247, 247);
+}
+
+#myDatePickr{
+    width: 40%;
+    all: unset;
+    padding: 10px 8px;
+    border-bottom: 1px solid rgb(197, 197, 197 , 0.5); 
+    margin: 0 10px 0 10px;
+}
+#myDatePickr::placeholder{
+    font-family: toDoFont;
+    font-weight: 500;
+    color: rgb(247, 247, 247);
+}
+.Btn{
+    width: 10%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+} 
+.filter-mobile{
+    display: none;
+}
+.filter {
+    width: 200px;
+    height: 150px;
+    position: absolute;
+    top:60px;
+    right: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    background: rgba(112, 137, 147, 1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    transition: all 100ms linear;
+}
+.filter::before{
+    width: 30px;
+    height: 30px;
+    content: "";
+    position: absolute;
+    top: -10px;
+    right: calc(50% - 10px);
+    transform: rotate(45deg);
+    background: rgba(112, 137, 147, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 2px;
+}
+.filter button{
+    all: unset;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-size: 18px;
+    color: whitesmoke;
+    transition: 100ms ;
+}
+.active{
+    color: #154552 !important;
+    border-bottom: 1px solid #154552 !important;
+}
+.submit , .bars{
+    all: unset;
+    font-size: 30px;
+    color: #468A9A;
+    cursor: pointer;
+}
+
+.submit:active{
+    color: #195363;
+}
+.bars:active{
+    color: #195363;
+}
+.tasks{
+    width: 80%;
+    max-height: 80vh;
+    padding: 16px 8px;
+    position: absolute;
+    top: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: rgb(112, 137, 147 , 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 6px;
+    overflow: auto;
+    z-index: 1;
+}
+ol{
+    width: 90%;
+    height: auto;
+}
+li{
+
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgb(197, 197, 197 , 0.5);
+}
+.dragging{
+    opacity: 0.5;
+}
+.task{
+    width: 100%;
+    height: 60px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+}
+.txt{
+    width: 70%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.taskOutput{
+    width: 70%;
+    max-height: 50px;
+    overflow: scroll;
+    scrollbar-width: none;
+    ::-webkit-scrollbar{display: none;}
+}
+.state{
+    padding: 0 8px;
+    display: flex;
+    gap: 12px;
+}
+.done{
+    all: unset;
+    font-size: 30px;
+    color: #468A9A;
+}
+.done:active{
+    color: #195363;
+}
+.delete{
+    all: unset;
+    font-size: 30px;
+    color: #541212;
+}
+.delete:active{
+    color: #6e1818;
+}
+
+.doneTask{
+    background: #a1c2bdb2;
+    border-radius: 6px;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* media query for */
+
+@media (max-width: 950px) {
+   .section{
+    width: 90%;
+    top: 10px;
+   }
+   .inputs{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+   }
+   .taskinput , #myDatePickr {
+    width: 90% !important;
+    margin-bottom: 10px !important;
+    padding: 4px !important;
+    font-size: 16px;
+   } 
+   #myDatePickr{
+    margin-bottom: 16px !important;
+   }
+   .Btn{
+    width: 100%;
+    justify-content: flex-start !important;
+    align-items: flex-start;
+    padding-left: 12px;
+   }
+    .bars{
+     display: none !important;
+    }
+   .submit , .done , .delete{
+    font-weight: bolder;
+    font-size: 22px;
+   }
+   .tasks{
+    width: 90%;
+    top: 220px;
+   }
+   .taskOutput{
+    width: 50%;
+    font-size: 14px;
+   }
+   .dateOutPut{
+    font-size: 14px;
+   }
+   .filter {
+    display: none;
+}
+.filter-mobile{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    margin-top: 12px;
+}
+.filter-mobile button{
+    all: unset;
+    padding: 8px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-size: 16px;
+    color: whitesmoke;
+    transition: all 300ms linear;
+}
+.acTive{
+    background: #1e5412 !important;
+    color: whitesmoke !important;
+    font-weight: 900 !important;
+    border-radius: 6px !important;
+}
+   
+}

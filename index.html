@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./node_modules/flatpickr/dist/themes/light.css">
+    <link rel="stylesheet" href="./asset/fontawesome-free-7.0.1-web/css/all.min.css">
+    <link rel="stylesheet" href="./asset/main.css">
+    <title>toDoList</title>
+</head>
+<body>
+    
+    <div class="container" id="particles-js">
+        <div class="section">
+            <form class="inputs" >
+                <input type="text" class="taskinput" placeholder="put your task">
+                <input type="text" id="myDatePickr" placeholder="set time">
+               <div class="Btn">
+                    <button type="button" class="submit"><i class="fa-solid fa-plus"></i></button>
+                    <button type="button" class="bars"><i class="fa-solid fa-filter"></i></button>
+                    <div class="filter">
+                        <button class="filterBtn filterAll active">all</button>
+                        <button class="filterBtn filterActive">active</button>
+                        <button class="filterBtn filterDone">done</button>
+                        <button class="filterBtn filterDate">date</button>
+                    </div>
+                </div>
+               <div class="filter-mobile">
+                    <button class="filterBtn filterAll active">all</button>
+                    <button class="filterBtn filterActive">active</button>
+                    <button class="filterBtn filterDone">done</button>
+                    <button class="filterBtn filterDate">date</button>
+                </div>
+            </form>
+        </div>
+        <div class="tasks">
+            <ol>
+                
+            </ol>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <script src="./javaScript/particles.min.js"></script>
+    <script src="./javaScript/flatpickr.min.js"></script>
+    <script src="./javaScript/app.js"></script>
+</body>
+</html>
